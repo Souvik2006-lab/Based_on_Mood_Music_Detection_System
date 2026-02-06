@@ -1,0 +1,208 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+}
+
+/* Main Card */
+.container {
+    width: 420px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(14px);
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+    text-align: center;
+}
+
+/* Heading */
+.container h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #ddd;
+    margin-bottom: 18px;
+}
+
+/* Input */
+input[type="text"] {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+/* Mood buttons */
+.moods {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 15px;
+}
+
+.mood-btn {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    border-radius: 8px;
+    padding: 8px 0;
+    color: #fff;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.25s ease;
+}
+
+.mood-btn:hover {
+    background: #ff6b6b;
+    transform: translateY(-2px);
+}
+
+/* Recommend button */
+button[type="submit"] {
+    width: 100%;
+    background: linear-gradient(135deg, #ff6b6b, #ff4757);
+    border: none;
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: all 0.3s ease;
+}
+
+button[type="submit"]:hover {
+    transform: scale(1.03);
+    box-shadow: 0 10px 25px rgba(255, 107, 107, 0.5);
+}
+
+/* Detected Mood */
+.detected {
+    margin-top: 18px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* Song Sections */
+.song-section {
+    margin-top: 18px;
+    text-align: left;
+}
+
+.song-section h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding-bottom: 5px;
+}
+
+/* Song cards */
+.song-card {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+}
+
+.song-card a {
+    display: inline-block;
+    margin-right: 10px;
+    margin-top: 6px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 13px;
+    color: white;
+}
+
+/* Platform colors */
+.youtube {
+    background: #ff0000;
+}
+
+.spotify {
+    background: #1db954;
+}
+
+.jiosaavn {
+    background: #6c5ce7;
+}
+
+.song-card a:hover {
+    opacity: 0.85;
+}
+
+.song-section {
+    margin-top: 20px;
+    text-align: left;
+}
+
+.song-section h3 {
+    margin-bottom: 10px;
+    font-size: 17px;
+    color: #ffd369;
+}
+
+.song-card {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 12px;
+}
+
+.song-title {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.platforms {
+    display: flex;
+    gap: 8px;
+}
+
+.platforms a {
+    flex: 1;
+    text-align: center;
+    padding: 7px 0;
+    border-radius: 8px;
+    font-size: 13px;
+    color: white;
+    text-decoration: none;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.platforms a:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+.youtube {
+    background: #ff0000;
+}
+
+.spotify {
+    background: #1db954;
+}
+
+.jiosaavn {
+    background: #6c5ce7;
+}

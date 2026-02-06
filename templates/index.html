@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Mood Music AI</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>🎧 Mood Music AI</h1>
+        <p class="subtitle">Music that matches your mood</p>
+
+        <form method="POST">
+            <input id="moodInput" type="text" name="mood" placeholder="happy, udaas, maza, sad..." required>
+
+            <div class="moods">
+                <button type="button" class="mood-btn" onclick="setMood('sad')">😢 Sad</button>
+                <button type="button" class="mood-btn" onclick="setMood('happy')">😊 Happy</button>
+                <button type="button" class="mood-btn" onclick="setMood('romantic')">💖 Romantic</button>
+                <button type="button" class="mood-btn" onclick="setMood('chill')">😌 Chill</button>
+                <button type="button" class="mood-btn" onclick="setMood('crazy')">🔥 Crazy</button>
+                <button type="button" class="mood-btn" onclick="setMood('motivated')">💪 Motivated</button>
+            </div>
+
+            <button type="submit">Recommend Songs</button>
+        </form>
+
+        {% if mood %}
+        <div class="detected">Detected Mood: {{ mood }}</div>
+
+        {% if links %}
+        <div class="song-section">
+            <h3>🎵 Hindi Songs</h3>
+            <div class="song-card">
+                <div class="platforms">
+                    <a class="youtube" href="{{ links.hindi.youtube.url }}" target="_blank">YouTube</a>
+                    <a class="spotify" href="{{ links.hindi.spotify.url }}" target="_blank">Spotify</a>
+                    <a class="jiosaavn" href="{{ links.hindi.jiosaavn.url }}" target="_blank">JioSaavn</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="song-section">
+            <h3>🎧 English Songs</h3>
+            <div class="song-card">
+                <div class="platforms">
+                    <a class="youtube" href="{{ links.english.youtube.url }}" target="_blank">YouTube</a>
+                    <a class="spotify" href="{{ links.english.spotify.url }}" target="_blank">Spotify</a>
+                    <a class="jiosaavn" href="{{ links.english.jiosaavn.url }}" target="_blank">JioSaavn</a>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        {% endif %}
+    </div>
+
+    <script>
+        function setMood(mood) {
+            document.getElementById("moodInput").value = mood;
+        }
+    </script>
+
+</body>
+
+</html>
