@@ -1,68 +1,164 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mood Music AI</title>
     <link rel="stylesheet" href="/static/style.css">
 </head>
-
 <body>
 
-    <div class="container">
-        <h1>🎧 Mood Music AI</h1>
-        <p class="subtitle">Music that matches your mood</p>
+<div class="bg-orb orb1"></div>
+<div class="bg-orb orb2"></div>
 
-        <form method="POST">
-            <input id="moodInput" type="text" name="mood" placeholder="happy, udaas, maza, sad..." required>
+<div class="container">
 
-            <div class="moods">
-                <button type="button" class="mood-btn" onclick="setMood('sad')">😢 Sad</button>
-                <button type="button" class="mood-btn" onclick="setMood('happy')">😊 Happy</button>
-                <button type="button" class="mood-btn" onclick="setMood('romantic')">💖 Romantic</button>
-                <button type="button" class="mood-btn" onclick="setMood('chill')">😌 Chill</button>
-                <button type="button" class="mood-btn" onclick="setMood('crazy')">🔥 Crazy</button>
-                <button type="button" class="mood-btn" onclick="setMood('motivated')">💪 Motivated</button>
-            </div>
-
-            <button type="submit">Recommend Songs</button>
-        </form>
-
-        {% if mood %}
-        <div class="detected">Detected Mood: {{ mood }}</div>
-
-        {% if links %}
-        <div class="song-section">
-            <h3>🎵 Hindi Songs</h3>
-            <div class="song-card">
-                <div class="platforms">
-                    <a class="youtube" href="{{ links.hindi.youtube.url }}" target="_blank">YouTube</a>
-                    <a class="spotify" href="{{ links.hindi.spotify.url }}" target="_blank">Spotify</a>
-                    <a class="jiosaavn" href="{{ links.hindi.jiosaavn.url }}" target="_blank">JioSaavn</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="song-section">
-            <h3>🎧 English Songs</h3>
-            <div class="song-card">
-                <div class="platforms">
-                    <a class="youtube" href="{{ links.english.youtube.url }}" target="_blank">YouTube</a>
-                    <a class="spotify" href="{{ links.english.spotify.url }}" target="_blank">Spotify</a>
-                    <a class="jiosaavn" href="{{ links.english.jiosaavn.url }}" target="_blank">JioSaavn</a>
-                </div>
-            </div>
-        </div>
-        {% endif %}
-        {% endif %}
+    <!-- Header -->
+    <div class="header">
+        <div class="logo">🎧</div>
+        <h1>Mood Music AI</h1>
+        <p class="subtitle">Tell me how you feel — I'll find your music</p>
     </div>
 
-    <script>
-        function setMood(mood) {
-            document.getElementById("moodInput").value = mood;
-        }
-    </script>
+    <!-- Input Form -->
+    <form method="POST" id="moodForm">
+        <div class="input-wrap">
+            <span class="input-icon">💬</span>
+            <input
+                id="moodInput"
+                type="text"
+                name="mood"
+                placeholder="Type how you feel... (English or Hinglish)"
+                autocomplete="off"
+                required
+            >
+        </div>
+
+        <!-- Quick Mood Buttons -->
+        <div class="mood-grid">
+            <button type="button" class="mood-tag" data-mood="feeling very sad and lonely" data-color="#5b92e5">😢 Sad</button>
+            <button type="button" class="mood-tag" data-mood="feeling so happy today" data-color="#f7c948">😊 Happy</button>
+            <button type="button" class="mood-tag" data-mood="feeling romantic in love" data-color="#e8537a">💖 Romantic</button>
+            <button type="button" class="mood-tag" data-mood="just chilling relaxing" data-color="#43b89c">😌 Chill</button>
+            <button type="button" class="mood-tag" data-mood="party time crazy mood" data-color="#ff6348">🔥 Crazy</button>
+            <button type="button" class="mood-tag" data-mood="feeling motivated grind time" data-color="#8e44ad">💪 Motivated</button>
+            <button type="button" class="mood-tag" data-mood="so angry and frustrated" data-color="#e74c3c">😡 Angry</button>
+            <button type="button" class="mood-tag" data-mood="very anxious and stressed overthinking" data-color="#f39c12">😰 Anxious</button>
+            <button type="button" class="mood-tag" data-mood="feeling nostalgic missing old days" data-color="#2ecc71">🥲 Nostalgic</button>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">
+            <span class="btn-text">🎵 Find My Music</span>
+            <span class="btn-loading" style="display:none">Detecting mood...</span>
+        </button>
+    </form>
+
+    <!-- Results -->
+    {% if mood %}
+    <div class="result-section">
+        <!-- Mood Badge -->
+        <div class="mood-badge" style="--mood-color: {{ color }}">
+            <div class="mood-emoji">{{ emoji }}</div>
+            <div class="mood-info">
+                <div class="mood-label">Detected Mood</div>
+                <div class="mood-name">{{ mood | capitalize }}</div>
+            </div>
+            <div class="confidence-ring">
+                <svg width="60" height="60" viewBox="0 0 60 60">
+                    <circle cx="30" cy="30" r="24" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="4"/>
+                    <circle cx="30" cy="30" r="24" fill="none" stroke="var(--mood-color)" stroke-width="4"
+                        stroke-dasharray="{{ (confidence / 100 * 150.8) | round(1) }} 150.8"
+                        stroke-linecap="round"
+                        transform="rotate(-90 30 30)"/>
+                </svg>
+                <span class="conf-text">{{ confidence }}%</span>
+            </div>
+        </div>
+
+        <!-- Song Links -->
+        {% if links %}
+        <div class="platforms-section">
+
+            <div class="lang-block">
+                <h3 class="lang-title">🎵 Hindi Songs</h3>
+                <div class="platform-row">
+                    <a class="plat-btn yt" href="{{ links.hindi.youtube.url }}" target="_blank" rel="noopener">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1C4.5 20.5 12 20.5 12 20.5s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+                        YouTube
+                    </a>
+                    <a class="plat-btn sp" href="{{ links.hindi.spotify.url }}" target="_blank" rel="noopener">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.52 17.28c-.24.36-.66.48-1.02.24-2.82-1.74-6.36-2.1-10.56-1.14-.42.12-.78-.18-.9-.54-.12-.42.18-.78.54-.9 4.56-1.02 8.52-.6 11.64 1.32.42.18.48.66.3 1.02zm1.44-3.3c-.3.42-.84.6-1.26.3-3.18-1.98-8.04-2.52-11.82-1.38-.48.12-.96-.18-1.08-.66-.12-.48.18-.96.66-1.08 4.32-1.32 9.6-.66 13.2 1.62.36.18.54.78.3 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.3c-.6.18-1.2-.18-1.38-.72-.18-.6.18-1.2.72-1.38 4.26-1.26 11.28-1.02 15.72 1.62.54.3.66 1.02.36 1.56-.3.42-1.02.54-1.5.24z"/></svg>
+                        Spotify
+                    </a>
+                    <a class="plat-btn jio" href="{{ links.hindi.jiosaavn.url }}" target="_blank" rel="noopener">
+                        🎵 JioSaavn
+                    </a>
+                    <a class="plat-btn gaana" href="{{ links.hindi.gaana.url }}" target="_blank" rel="noopener">
+                        🎶 Gaana
+                    </a>
+                </div>
+            </div>
+
+            <div class="lang-block">
+                <h3 class="lang-title">🎧 English Songs</h3>
+                <div class="platform-row">
+                    <a class="plat-btn yt" href="{{ links.english.youtube.url }}" target="_blank" rel="noopener">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1C4.5 20.5 12 20.5 12 20.5s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+                        YouTube
+                    </a>
+                    <a class="plat-btn sp" href="{{ links.english.spotify.url }}" target="_blank" rel="noopener">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.52 17.28c-.24.36-.66.48-1.02.24-2.82-1.74-6.36-2.1-10.56-1.14-.42.12-.78-.18-.9-.54-.12-.42.18-.78.54-.9 4.56-1.02 8.52-.6 11.64 1.32.42.18.48.66.3 1.02zm1.44-3.3c-.3.42-.84.6-1.26.3-3.18-1.98-8.04-2.52-11.82-1.38-.48.12-.96-.18-1.08-.66-.12-.48.18-.96.66-1.08 4.32-1.32 9.6-.66 13.2 1.62.36.18.54.78.3 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.3c-.6.18-1.2-.18-1.38-.72-.18-.6.18-1.2.72-1.38 4.26-1.26 11.28-1.02 15.72 1.62.54.3.66 1.02.36 1.56-.3.42-1.02.54-1.5.24z"/></svg>
+                        Spotify
+                    </a>
+                    <a class="plat-btn jio" href="{{ links.english.jiosaavn.url }}" target="_blank" rel="noopener">
+                        🎵 JioSaavn
+                    </a>
+                    <a class="plat-btn gaana" href="{{ links.english.gaana.url }}" target="_blank" rel="noopener">
+                        🎶 Gaana
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <!-- Mood Stats -->
+    {% if stats %}
+    <div class="stats-section">
+        <h4 class="stats-title">📊 Your Mood History</h4>
+        <div class="stats-row">
+            {% for mood_name, count in stats.items() %}
+            <div class="stat-chip">
+                <span class="stat-mood">{{ mood_name }}</span>
+                <span class="stat-count">{{ count }}×</span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+
+<script>
+// Quick mood tag click
+document.querySelectorAll('.mood-tag').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.getElementById('moodInput').value = btn.dataset.mood;
+        document.getElementById('moodInput').focus();
+        // highlight active
+        document.querySelectorAll('.mood-tag').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+    });
+});
+
+// Loading state
+document.getElementById('moodForm').addEventListener('submit', () => {
+    document.querySelector('.btn-text').style.display = 'none';
+    document.querySelector('.btn-loading').style.display = 'inline';
+    document.getElementById('submitBtn').disabled = true;
+});
+</script>
 
 </body>
-
 </html>
